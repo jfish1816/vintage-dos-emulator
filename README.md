@@ -8,7 +8,7 @@ A faithful recreation of a 1980s personal computer experience, complete with boo
 - BIOS-style startup screen with memory check
 - Disk drive loading simulation
 - Flickering text effects for authentic feel
-- TechCore branding (fictional 1980s computer company)
+- JackOS branding (fictional 1947-1980 computer company)
 
 ### 💻 DOS Command Prompt
 - Green-on-black text interface
@@ -121,8 +121,8 @@ vintage-dos-emulator/
 - **Timestamps**: Period-appropriate date formats
 
 ### Easter Eggs
-- The boot sequence includes fictional "TechCore" branding
-- File timestamps are set to 1989
+- The boot sequence includes fictional "JackOS" branding
+- File timestamps are set to 1980
 - Hidden commands and realistic error messages
 - Authentic DOS version number (3.30)
 
@@ -203,4 +203,4 @@ Inspired by:
 
 ---
 
-**TechCore Systems - \"Computing for Tomorrow, Today!\"** (1987-1989) 🖥️
+**JackOS Systems - "Computing for Tomorrow, Today!"** (1947-1980) 🖥️

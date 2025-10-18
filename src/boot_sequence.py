@@ -7,8 +7,8 @@ class BootSequence:
         self.screen = screen
         self.font = font
         self.boot_messages = [
-            "TechCore BIOS v1.04",
-            "Copyright (C) 1987-1989 TechCore Systems",
+            "JackOS BIOS v1.04",
+            "Copyright (C) 1947-1980 JackOS Systems",
             "",
             "Memory Test:",
             "  Base Memory: 640KB OK",

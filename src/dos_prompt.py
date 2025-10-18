@@ -20,8 +20,8 @@ class DOSPrompt:
         
         # Initialize with welcome message
         self.lines.append("")
-        self.lines.append("TechCore DOS Version 3.30")
-        self.lines.append("(C) Copyright TechCore Systems 1987-1989")
+        self.lines.append("JackOS DOS Version 3.30")
+        self.lines.append("(C) Copyright JackOS Systems 1947-1980")
         self.lines.append("")
         
         # Commands
@@ -33,6 +33,7 @@ class DOSPrompt:
             "ECHO": self.cmd_echo,
             "TIME": self.cmd_time,
             "VER": self.cmd_ver,
+            "TYPE": self.cmd_type,
             "EXIT": self.cmd_exit,
         }
         
@@ -101,6 +102,7 @@ class DOSPrompt:
         self.add_line("ECHO <msg> - Display a message")
         self.add_line("TIME       - Display current system time")
         self.add_line("VER        - Display DOS version")
+        self.add_line("TYPE <file> - Display contents of a text file")
         self.add_line("EXIT       - Exit the system")
 
     def cmd_run(self, args):
@@ -138,7 +140,32 @@ class DOSPrompt:
 
     def cmd_ver(self, args):
         """VER command - display version"""
-        self.add_line("TechCore DOS Version 3.30")
+        self.add_line("JackOS DOS Version 3.30")
+    
+    def cmd_type(self, args):
+        """TYPE command - display file contents"""
+        if not args:
+            self.add_line("Usage: TYPE <filename>")
+            return
+            
+        filename = args[0].upper()
+        
+        if not self.file_system.file_exists(filename):
+            self.add_line(f"File not found: {filename}")
+            return
+            
+        file_info = self.file_system.get_file_info(filename)
+        if file_info and file_info.get("type") not in ["text", "batch", "config"]:
+            self.add_line(f"Cannot display {filename} - not a text file")
+            return
+            
+        # Get and display file content
+        content = self.file_system.get_file_content(filename)
+        if content:
+            for line in content:
+                self.add_line(line)
+        else:
+            self.add_line(f"Error reading file: {filename}")
 
     def cmd_exit(self, args):
         """EXIT command - exit system"""

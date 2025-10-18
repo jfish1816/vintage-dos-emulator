@@ -26,7 +26,7 @@ class VintageDOSEmulator:
         self.SCREEN_WIDTH = 640
         self.SCREEN_HEIGHT = 480
         self.screen = pygame.display.set_mode((self.SCREEN_WIDTH, self.SCREEN_HEIGHT))
-        pygame.display.set_caption("TechCore Personal Computer")
+        pygame.display.set_caption("JackOS Personal Computer")
         
         # Disable anti-aliasing for authentic pixelated look
         pygame.font.init()
