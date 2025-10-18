@@ -15,6 +15,7 @@ sys.path.append(os.path.join(os.path.dirname(__file__), 'src'))
 from src.boot_sequence import BootSequence
 from src.dos_prompt import DOSPrompt
 from src.minesweeper import Minesweeper
+from src.f16_game import F16Game
 
 class VintageDOSEmulator:
     def __init__(self):
@@ -45,6 +46,7 @@ class VintageDOSEmulator:
         self.STATE_BOOT = 0
         self.STATE_DOS = 1
         self.STATE_MINESWEEPER = 2
+        self.STATE_F16 = 3
         
         self.current_state = self.STATE_BOOT
         self.clock = pygame.time.Clock()
@@ -54,6 +56,7 @@ class VintageDOSEmulator:
         self.boot_sequence = BootSequence(self.screen, self.font)
         self.dos_prompt = DOSPrompt(self.screen, self.font)
         self.minesweeper = None  # Created when needed
+        self.f16_game = None  # Created when needed
         
         # Sound effects (optional)
         self.setup_sounds()
@@ -123,11 +126,17 @@ class VintageDOSEmulator:
                     if self.minesweeper:
                         self.minesweeper.handle_keypress(event)
                         
+                elif self.current_state == self.STATE_F16:
+                    if self.f16_game:
+                        self.f16_game.handle_keypress(event)
+                        
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 if self.current_state == self.STATE_MINESWEEPER:
                     if self.minesweeper:
                         right_click = event.button == 3
                         self.minesweeper.handle_click(event.pos, right_click)
+                        
+                # F16 game uses keyboard only, no mouse handling needed
 
     def update(self):
         """Update application state"""
@@ -146,12 +155,29 @@ class VintageDOSEmulator:
                 self.minesweeper = Minesweeper(self.screen, self.font)
                 self.current_state = self.STATE_MINESWEEPER
                 
+            # Check if F16 game should be launched
+            if self.dos_prompt.should_launch_f16():
+                self.f16_game = F16Game(self.screen, self.font)
+                self.current_state = self.STATE_F16
+                
         elif self.current_state == self.STATE_MINESWEEPER:
             if self.minesweeper:
                 self.minesweeper.update(current_time)
                 
                 # Check if we should return to DOS
                 if self.minesweeper.should_return_to_dos_prompt():
+                    self.current_state = self.STATE_DOS
+                    
+        elif self.current_state == self.STATE_F16:
+            if self.f16_game:
+                # Handle continuous key presses for F16
+                keys = pygame.key.get_pressed()
+                self.f16_game.handle_keys(keys)
+                
+                self.f16_game.update(current_time)
+                
+                # Check if we should return to DOS
+                if self.f16_game.should_return_to_dos_prompt():
                     self.current_state = self.STATE_DOS
 
     def draw(self):
@@ -165,6 +191,10 @@ class VintageDOSEmulator:
         elif self.current_state == self.STATE_MINESWEEPER:
             if self.minesweeper:
                 self.minesweeper.draw()
+                
+        elif self.current_state == self.STATE_F16:
+            if self.f16_game:
+                self.f16_game.draw()
         
         pygame.display.flip()
 

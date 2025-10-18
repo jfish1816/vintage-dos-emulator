@@ -38,6 +38,7 @@ class DOSPrompt:
         }
         
         self.should_launch_minesweeper = False
+        self.should_launch_f16_flag = False
 
     def handle_keypress(self, event):
         """Handle keyboard input for the DOS prompt"""
@@ -116,6 +117,9 @@ class DOSPrompt:
         if filename == "MINES.EXE":
             self.add_line("Loading Minesweeper...")
             self.should_launch_minesweeper = True
+        elif filename == "F16.EXE":
+            self.add_line("Starting F-16 Fighting Falcon...")
+            self.should_launch_f16_flag = True
         elif self.file_system.file_exists(filename):
             # Fake execution for other files
             self.add_line(f"Executing {filename}...")
@@ -209,5 +213,12 @@ class DOSPrompt:
         """Check if minesweeper should be launched"""
         if self.should_launch_minesweeper:
             self.should_launch_minesweeper = False
+            return True
+        return False
+    
+    def should_launch_f16(self):
+        """Check if F16 game should be launched"""
+        if self.should_launch_f16_flag:
+            self.should_launch_f16_flag = False
             return True
         return False

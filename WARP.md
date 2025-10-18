@@ -43,19 +43,23 @@ The project doesn't have automated tests. Test manually by:
 2. Verifying boot sequence completes
 3. Testing DOS commands: `DIR`, `HELP`, `CLS`, `TIME`, `VER`, `TYPE README.TXT`
 4. Running Minesweeper with `RUN MINES.EXE`
-5. Testing game controls (left/right click, R to restart, ESC to exit)
+5. Running F-16 game with `RUN F16.EXE`
+6. Testing game controls:
+   - Minesweeper: left/right click, R to restart, ESC to exit
+   - F-16: arrow keys (movement), spacebar (shoot), R to restart, ESC to exit
 
 **Note**: This is a GUI application using Pygame and requires a display environment to run.
 
 ## Architecture Overview
 
 ### State Machine Design
-The application uses a simple state machine with three main states:
+The application uses a simple state machine with four main states:
 - **BOOT**: Boot sequence with typing effects and flickering
 - **DOS**: Command prompt interface with file system simulation  
 - **MINESWEEPER**: Game state with grid-based gameplay
+- **F16**: Side-scrolling shooter game with CGA-style graphics
 
-State transitions: Boot → DOS ↔ Minesweeper → DOS
+State transitions: Boot → DOS ↔ (Minesweeper | F16) → DOS
 
 ### Core Components
 
@@ -86,6 +90,12 @@ State transitions: Boot → DOS ↔ Minesweeper → DOS
 - **Grid system**: 16x16 with 40 mines, cell state management
 - **DOS-style UI**: Limited color palette, 3D button effects
 - **Game logic**: Mine placement, cascading reveals, win/lose detection
+
+#### F-16 Game (`src/f16_game.py`)
+- **F16Game**: Side-scrolling shooter with authentic CGA 4-color palette
+- **Game mechanics**: Player movement, shooting, enemy spawning, collision detection
+- **Retro features**: Loading screen with typing effect, programmatic sound effects
+- **Visual style**: Chunky pixel graphics, scrolling terrain, simple enemy sprites
 
 ### Key Design Patterns
 
@@ -154,7 +164,8 @@ src/
 ├── boot_sequence.py # Boot screen with typing effects
 ├── dos_prompt.py    # Command prompt and command processing
 ├── file_system.py   # Simulated file system with DOS-style output
-└── minesweeper.py   # Complete minesweeper game implementation
+├── minesweeper.py   # Complete minesweeper game implementation
+└── f16_game.py      # F-16 side-scrolling shooter game
 ```
 
 #### Performance Considerations

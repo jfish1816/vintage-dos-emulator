@@ -8,6 +8,7 @@ class FileSystem:
             {"name": "CONFIG.SYS", "size": 128, "date": "03-17-80", "time": "12:00a", "type": "config"},
             {"name": "AUTOEXEC.BAT", "size": 256, "date": "03-17-80", "time": "12:00a", "type": "batch"},
             {"name": "MINES.EXE", "size": 15872, "date": "08-24-80", "time": "2:15p", "type": "executable"},
+            {"name": "F16.EXE", "size": 32768, "date": "12-15-80", "time": "4:30p", "type": "executable"},
             {"name": "README.TXT", "size": 1024, "date": "08-24-80", "time": "3:45p", "type": "text"},
             {"name": "GAME.BAT", "size": 64, "date": "08-25-80", "time": "10:30a", "type": "batch"},
             {"name": "SYSTEM.INI", "size": 512, "date": "03-17-80", "time": "12:00a", "type": "config"},
